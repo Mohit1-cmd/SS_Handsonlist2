@@ -1,0 +1,10 @@
+{
+    "files.associations": {
+        "unistd.h": "c",
+        "stdlib.h": "c",
+        "fcntl.h": "c",
+        "ipc.h": "c",
+        "msg.h": "c",
+        "cstdlib": "c"
+    }
+}

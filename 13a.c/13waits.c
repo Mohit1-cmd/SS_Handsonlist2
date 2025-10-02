@@ -1,0 +1,53 @@
+/*
+============================================================================
+Name : 13waits.c
+Author : Mohit Khapekar
+Description : 13. Write two programs: first program is waiting to catch SIGSTOP signal, the second program
+                will send the signal (using kill system call). Find out whether the first program is able to catch
+                the signal or not.
+Date: 18th Sept, 2025.
+============================================================================
+*/
+
+//waits for sigstop
+#include <stdio.h>
+#include <signal.h>
+#include <unistd.h>
+
+void handler(int sig) {
+    printf("Caught signal %d\n", sig);
+}
+
+int main() {
+    // Trying to catch SIGSTOP (but this won't work)
+    signal(SIGSTOP, handler);
+
+    printf("Process 1 running with PID: %d\n", getpid());
+    while (1) {
+        printf("Waiting...\n");
+        sleep(2);
+    }
+    return 0;
+}
+
+//Output
+// mohitkhapekar@mohitkhapekar-ASUS-TUF-Gaming:~/Documents/SS_Hands_on_List_2_Solved/13a.c$ ./13waits
+// Process 1 running with PID: 6902
+// Waiting...
+// Waiting...
+// Waiting...
+// Waiting...
+// Waiting...
+// Waiting...
+// Waiting...
+// Waiting...
+// Waiting...
+// Waiting...
+// Waiting...
+// Waiting...
+// Waiting...
+// Waiting...
+// Waiting...
+// Waiting...
+
+// [1]+  Stopped                 ./13waits
